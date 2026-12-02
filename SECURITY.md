@@ -33,19 +33,15 @@ Commit key:
 
 - **Key ID:** `0406 6CAB 9065 1E9F`
 - **Fingerprint:** `C4DF D646 B45D 65F8 E82D E4B8 0406 6CAB 9065 1E9F`
+- **Public key (web):** https://savants.dev/releases/savants-commit-key.asc
 - **Public key (GitHub):** `security/savants-commit-key.asc` in this repository
 
 CI/public-sync signing key:
 
 - **Fingerprint:** `3B40276DAE111D890FB11DCE793704479036B369`
 - **Purpose:** public-sync commits only; no passphrase; not the release checksum key.
+- **Public key (web):** https://savants.dev/releases/savants-ci-key.asc
 - **Public key (GitHub):** `security/savants-ci-key.asc` in this repository
-
-Gitea web/merge signing key:
-
-- **Signer:** `Savants Gitea <gitea@savants.dev>`
-- **SSH fingerprint:** `SHA256:Cpk4dvtkVuOPtAweCGjbR9NdZLQb9ccbtk9TaXe7wPk`
-- **Public key:** https://savants.dev/releases/savants-gitea-signing-key.pub
 
 Verify the pinned release manifest before installing an artifact:
 
