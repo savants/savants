@@ -1,0 +1,8 @@
+[
+  {
+    "name": "index-staleness",
+    "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/index-staleness.sh",
+    "description": "Savants code index freshness",
+    "when": "always"
+  }
+]

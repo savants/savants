@@ -1,0 +1,22 @@
+{
+  "name": "@savants.dev/cli-win32-x64",
+  "version": "2.23.20",
+  "description": "Savants CLI prebuilt binary for win32-x64.",
+  "license": "FSL-1.1-ALv2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/savants/savants.git"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    "LICENSE",
+    "bin/savants.exe",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ]
+}

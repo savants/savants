@@ -1,0 +1,25 @@
+{
+  "name": "@savants.dev/cli-linux-x64-musl",
+  "version": "2.23.20",
+  "description": "Savants CLI prebuilt binary for linux-x64-musl.",
+  "license": "FSL-1.1-ALv2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/savants/savants.git"
+  },
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "libc": [
+    "musl"
+  ],
+  "files": [
+    "LICENSE",
+    "bin/savants",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ]
+}

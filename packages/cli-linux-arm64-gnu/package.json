@@ -1,0 +1,25 @@
+{
+  "name": "@savants.dev/cli-linux-arm64-gnu",
+  "version": "2.23.20",
+  "description": "Savants CLI prebuilt binary for linux-arm64-gnu.",
+  "license": "FSL-1.1-ALv2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/savants/savants.git"
+  },
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "libc": [
+    "glibc"
+  ],
+  "files": [
+    "LICENSE",
+    "bin/savants",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ]
+}

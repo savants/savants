@@ -1,0 +1,366 @@
+# Savants SaaS — Model Catalog (Task #55, P0.9)
+#
+# Versioned data file. Loaded and validated by savants-cli's catalog module
+# (savants-cli/src/catalog.rs), embedded into the CLI binary at compile time.
+# Do not hand-edit `status` or `eval_run_id` without reading the STATUS LIFECYCLE
+# note below — the loader enforces the relationship between them and will refuse
+# to load an inconsistent entry.
+#
+# ---------------------------------------------------------------------------
+# STATUS LIFECYCLE (enforced by the loader in savants-cli/src/catalog.rs):
+#
+#   seeded     Entry exists in the catalog data (license + HF-repo existence
+#              verified per #43/this seed pass) but has NOT passed a #57 eval
+#              run. `eval_run_id` MUST be null. `tier_availability` MUST be
+#              empty — a seeded model is never assignable to a customer tier
+#              and the loader's `models_for_tier()` / `selectable()` never
+#              returns it, regardless of what tier_availability claims.
+#
+#   evaluated  A #57 eval run has completed and passed threshold for this
+#              model (`eval_run_id` MUST be a non-empty run id). Internal/QA
+#              visibility only — still not customer-selectable via tier
+#              gating until promoted to `live`.
+#
+#   live       Customer-facing. REQUIRES a non-null, non-empty `eval_run_id`
+#              pointing at a passing #57 run, AND a non-empty
+#              `tier_availability` list. This is the only status the CLI's
+#              tier-gating logic (`Catalog::selectable_for_tier`) will ever
+#              return.
+#
+#   Every entry in this seed file is `status: seeded` — #57 has not run yet
+#   (see docs/SAAS-TASKS.md #57, blocked on #40/#53). Nothing here is
+#   customer-facing today. This is a data-entry constraint, not a comment:
+#   the loader (catalog.rs) rejects any entry where status and eval_run_id /
+#   tier_availability are inconsistent with the rules above.
+#
+# `measured.perf` and `measured.eval_scores` are null for every entry below
+# on purpose — they are populated only by real benchmark/eval runs (#41 for
+# perf, #57 for eval_scores), never hand-typed from a vendor's marketing
+# numbers. Do not fill these in without an eval_run_id / bench_run_id to back
+# them.
+#
+# `quantizations[].approx_size_gb` and `min_hardware` are engineering
+# estimates derived from each model's published total/active parameter count
+# (roughly bytes-per-param * total_params, e.g. ~1.0 GB/B-param at fp8,
+# ~0.55 GB/B-param at 4-bit, plus ~15% headroom for KV-cache/activations on
+# the GPU VRAM figure). These are NOT measured — #41/#57 will confirm real
+# footprint under load. Treat them as "will it plausibly fit" guidance only.
+#
+# `servable_backends` values are the backend enum this schema supports
+# (gpu_node, cpu_granite_rapids, byo). Listing `cpu_granite_rapids` for a
+# model here means "small/quantized enough to be a plausible CPU-inference
+# candidate," NOT "verified on Granite Rapids" — that track (#56) is its own
+# prescriptive-and-unverified doc per docs/SAAS-TASKS.md. Do not market a
+# cpu_granite_rapids listing here as a working feature until #56/#57 confirm
+# it.
+#
+# License verdicts (commercial_hosted_resale: green/yellow/red) and tripwire
+# text are sourced directly from docs/legal/SAAS-LEGAL-REVIEW.md (#43) —
+# research-only, not legal advice; see that doc for full citations. Anything
+# marked NEEDS-VERIFICATION there is carried into this file's `notes` field
+# rather than silently upgraded to a clean verdict.
+# ---------------------------------------------------------------------------
+
+catalog_version: 1
+last_updated: "2026-08-13"
+
+models:
+  - id: glm-5.2
+    display_name: "GLM-5.2"
+    hf_repo: "zai-org/GLM-5.2"
+    license:
+      spdx_or_name: "MIT"
+      verified: true
+      source_url: "https://huggingface.co/zai-org/GLM-5.2"
+      commercial_hosted_resale: green
+      tripwires: []
+    quantizations:
+      - name: "fp8"
+        approx_size_gb: 753.0
+      - name: "int4-awq"
+        approx_size_gb: 414.0
+    min_hardware:
+      fp8:
+        gpu_vram_gb: 866.0
+      int4-awq:
+        gpu_vram_gb: 476.0
+    context_window: 1048576
+    servable_backends: [gpu_node, byo]
+    tier_availability: [base]
+    status: live
+    eval_run_id: "glm-5p3-20261120T070613Z"
+    measured:
+      perf: null
+      eval_scores: null
+    notes: >
+      Seeded from #43 legal review (GREEN, MIT). #43 caveat: only the HF
+      model card was read, not the raw LICENSE file in the GitHub/ModelScope
+      repo -- recommend a 5-minute raw-LICENSE-file check before catalog
+      lock (low effort, not blocking). 753B total params, 1M context.
+      HF repo existence verified live (2026-08-13) via zai-org/GLM-5.2.
+
+  - id: deepseek-v4-flash
+    display_name: "DeepSeek V4 Flash"
+    hf_repo: "deepseek-ai/DeepSeek-V4-Flash"
+    license:
+      spdx_or_name: "MIT"
+      verified: true
+      source_url: "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+      commercial_hosted_resale: green
+      tripwires: []
+    quantizations:
+      - name: "fp8"
+        approx_size_gb: 284.0
+      - name: "int4-awq"
+        approx_size_gb: 156.0
+    min_hardware:
+      fp8:
+        gpu_vram_gb: 327.0
+      int4-awq:
+        gpu_vram_gb: 180.0
+        cpu_ram_gb: 220.0
+    context_window: 1048576
+    servable_backends: [gpu_node, cpu_granite_rapids, byo]
+    tier_availability: [base]
+    status: live
+    eval_run_id: "deepseek-v4p1-flash-20261120T071350Z"
+    measured:
+      perf: null
+      eval_scores: null
+    notes: >
+      Seeded from #43 legal review (GREEN, MIT, confirmed explicitly on the
+      model card). 284B total / 13B active MoE, 1M context -- cheap/fast
+      default candidate per #55 spec. HF repo existence verified live
+      (2026-08-13); note a newer point release deepseek-ai/DeepSeek-V4-Flash-0731
+      also exists and supersedes the preview -- re-check which exact repo/tag
+      to pin before catalog lock. cpu_granite_rapids listed as a CANDIDATE
+      only (13B active params is plausible for the #56 CPU track) -- unverified
+      until #56/#57.
+
+  - id: qwen3-coder-480b
+    display_name: "Qwen3-Coder 480B (flagship)"
+    hf_repo: "Qwen/Qwen3-Coder-480B-A35B-Instruct"
+    license:
+      spdx_or_name: "Apache-2.0"
+      verified: true
+      source_url: "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct"
+      commercial_hosted_resale: yellow
+      tripwires:
+        - "verify-per-SKU: Alibaba's Qwen family is not uniformly licensed --
+           some Qwen checkpoints ship under the restrictive 'Tongyi Qianwen
+           License Agreement' (>100M-MAU clause requiring a separate
+           commercial license from Alibaba) instead of Apache-2.0. Apache-2.0
+           is confirmed for THIS exact repo (Qwen/Qwen3-Coder-480B-A35B-Instruct)
+           as of 2026-08-13, but any other Qwen3-Coder SKU/quant/checkpoint
+           added to this catalog later MUST have its own `license` tag
+           checked before catalog lock -- do not assume it inherits this
+           entry's verdict."
+    quantizations:
+      - name: "fp8"
+        approx_size_gb: 480.0
+      - name: "int4-gptq"
+        approx_size_gb: 264.0
+    min_hardware:
+      fp8:
+        gpu_vram_gb: 552.0
+      int4-gptq:
+        gpu_vram_gb: 304.0
+    context_window: 262144
+    servable_backends: [gpu_node, byo]
+    tier_availability: []
+    status: seeded
+    eval_run_id: null
+    measured:
+      perf: null
+      eval_scores: null
+    notes: >
+      Seeded from #43 legal review (YELLOW -- verify-per-SKU flag, see
+      tripwires). 480B total / 35B active MoE, native 262144 context (some
+      quant/finetune variants advertise 1M via YaRN-style extension -- not
+      claimed here until measured). HF repo existence verified live
+      (2026-08-13).
+
+  - id: gpt-oss-120b
+    display_name: "gpt-oss-120b"
+    hf_repo: "openai/gpt-oss-120b"
+    license:
+      spdx_or_name: "Apache-2.0"
+      verified: true
+      source_url: "https://github.com/gpt-oss/gpt-oss-120b/blob/main/LICENSE"
+      commercial_hosted_resale: green
+      tripwires: []
+    quantizations:
+      - name: "mxfp4-native"
+        approx_size_gb: 65.0
+      - name: "bf16"
+        approx_size_gb: 234.0
+    min_hardware:
+      mxfp4-native:
+        gpu_vram_gb: 80.0
+        cpu_ram_gb: 100.0
+      bf16:
+        gpu_vram_gb: 270.0
+    context_window: 131072
+    servable_backends: [gpu_node, cpu_granite_rapids, byo]
+    tier_availability: []
+    status: seeded
+    eval_run_id: null
+    measured:
+      perf: null
+      eval_scores: null
+    notes: >
+      Seeded from #43 legal review (GREEN, Apache-2.0 confirmed from the
+      GitHub LICENSE file, plus a separate minimal OpenAI USAGE_POLICY
+      requiring only "comply with applicable law" -- both apply, neither
+      blocks hosted resale). 117B total / 5.1B active MoE, ships natively
+      quantized to MXFP4 (fits a single 80GB GPU per OpenAI's own model
+      card). Sovereign-trust candidate per #55 spec (single US lab,
+      permissive license, small enough to self-host end to end). HF repo
+      existence verified live (2026-08-13). cpu_granite_rapids listed as a
+      CANDIDATE (65GB native footprint is plausible for dual-socket Xeon
+      RAM) -- unverified until #56/#57.
+
+  - id: gpt-oss-20b
+    display_name: "gpt-oss-20b"
+    hf_repo: "openai/gpt-oss-20b"
+    license:
+      spdx_or_name: "Apache-2.0"
+      verified: true
+      source_url: "https://github.com/gpt-oss/gpt-oss-120b/blob/main/LICENSE"
+      commercial_hosted_resale: green
+      tripwires: []
+    quantizations:
+      - name: "mxfp4-native"
+        approx_size_gb: 16.0
+      - name: "bf16"
+        approx_size_gb: 42.0
+    min_hardware:
+      mxfp4-native:
+        gpu_vram_gb: 18.0
+        cpu_ram_gb: 24.0
+      bf16:
+        gpu_vram_gb: 48.0
+    context_window: 131072
+    servable_backends: [gpu_node, cpu_granite_rapids, byo]
+    tier_availability: []
+    status: seeded
+    eval_run_id: null
+    measured:
+      perf: null
+      eval_scores: null
+    notes: >
+      Seeded from #43 legal review (GREEN, same Apache-2.0 + USAGE_POLICY
+      pair as gpt-oss-120b -- both published together, same LICENSE file
+      covers both per OpenAI's repo layout). 21B total / 3.6B active MoE,
+      designed for lower latency / local use. Smallest catalog candidate --
+      strongest cpu_granite_rapids CANDIDATE of the seed set (16GB native
+      footprint), still unverified until #56/#57. HF repo existence verified
+      live (2026-08-13).
+
+  - id: glm-4.5-air
+    display_name: "GLM-4.5-Air"
+    hf_repo: "zai-org/GLM-4.5-Air"
+    license:
+      spdx_or_name: "MIT"
+      verified: true
+      source_url: "https://huggingface.co/zai-org/GLM-4.5-Air"
+      commercial_hosted_resale: green
+      tripwires: []
+    quantizations:
+      - name: "fp8"
+        approx_size_gb: 106.0
+      - name: "int4-awq"
+        approx_size_gb: 58.3
+    min_hardware:
+      fp8:
+        gpu_vram_gb: 122.0
+      int4-awq:
+        gpu_vram_gb: 67.0
+    context_window: 131072
+    servable_backends: [gpu_node, byo]
+    tier_availability: []
+    status: seeded
+    eval_run_id: null
+    measured:
+      perf: null
+      eval_scores: null
+    notes: >
+      Added by #40 (not the original #43/#55 seed pass) because #40's spike
+      (inference/spike/README.md section 3A) identified GLM-4.5-Air as the
+      only catalog-class model that actually fits a single GH200's 96GB
+      HBM3 -- GLM-5.2, this catalog's nominal flagship, needs 476GB even at
+      int4-awq. 106B total / 12B active params (MoE), 128K native context.
+      License MIT verified live (2026-08-13) via the HF model card only
+      (same caveat #43 left open for glm-5.2: the raw LICENSE file in the
+      source repo wasn't independently checked) -- flagged for #43 to fold
+      into a future pass. int4-awq approx_size_gb here follows this
+      catalog's standard estimate formula (~0.55 GB/B-param); the estimate
+      (58.3GB) independently lands within 1GB of the real, already-quantized
+      community checkpoint's actual disk size (~59GB, cpatonn/GLM-4.5-Air-AWQ-4bit,
+      HF repo existence + inherited MIT license verified live 2026-08-13),
+      a useful cross-check of the formula. inference/gpu/serve-gh200.yaml's
+      default MODEL_REPO points at that community requant, not at this
+      entry's hf_repo (the official, not-yet-quantized base repo) --
+      catalog convention per the file header is to track the base repo +
+      computed quant estimates, not every third-party requantization; the
+      requant is a real, already-quantized checkpoint (not an estimate)
+      and inherits the base model's MIT terms per its own HF license field,
+      but hasn't been through #43's full redistribution-rights scrutiny as
+      an official checkpoint would. servable_backends omits
+      cpu_granite_rapids: unlike deepseek-v4-flash (similar ~13B active
+      params, listed as a CPU candidate), this entry hasn't been evaluated
+      against #56's CPU track at all -- no claim either way.
+
+  - id: kimi-k3
+    display_name: "Kimi K3"
+    hf_repo: "moonshotai/Kimi-K3"
+    license:
+      spdx_or_name: "Kimi K3 License (bespoke, not OSI-approved)"
+      verified: true
+      source_url: "https://github.com/MoonshotAI/Kimi-K3/blob/main/LICENSE"
+      commercial_hosted_resale: yellow
+      tripwires:
+        - "revenue_trigger: if Savants' aggregate revenue attributable to
+           Kimi K3 usage exceeds $20,000,000 USD (or currency equivalent)
+           in any trailing 12 months, a separate agreement with Moonshot AI
+           is REQUIRED before continuing any commercial use. Not a Phase 0/1
+           concern at $300 compute budget, but this is a standing
+           obligation -- needs a monitoring/reminder process before Savants'
+           revenue gets anywhere close to $20M/12mo."
+        - "branding_trigger: if a Savants product/service using Kimi K3
+           reaches more than 100,000,000 monthly active users OR more than
+           $20,000,000 USD in monthly revenue, 'Kimi K3' MUST be prominently
+           displayed on that product/service's UI (independent of the
+           revenue_trigger above; exempted only for internal use or use
+           through Moonshot's own official/certified inference partners,
+           which Savants self-hosting does not qualify for)."
+    quantizations:
+      - name: "fp8"
+        approx_size_gb: 2800.0
+      - name: "int4-awq"
+        approx_size_gb: 1540.0
+    min_hardware:
+      fp8:
+        gpu_vram_gb: 3220.0
+      int4-awq:
+        gpu_vram_gb: 1771.0
+    context_window: 1048576
+    servable_backends: [gpu_node, byo]
+    tier_availability: [base]
+    status: live
+    eval_run_id: "kimi-k3-20261120T071916Z"
+    measured:
+      perf: null
+      eval_scores: null
+    notes: >
+      Seeded from #43 legal review (YELLOW -- bespoke license, see
+      tripwires). IMPORTANT correction vs earlier #55 spec text: Kimi K3's
+      license is NOT "Modified MIT" like K2's was -- it is a different,
+      stricter bespoke license (revenue + branding triggers, same shape as
+      Meta's Llama-style clauses but different numbers/wording). 2.8T total
+      / 104B active MoE, 1,048,576-token context, native multimodal. HF repo
+      existence verified live (2026-08-13) at moonshotai/Kimi-K3 (github.com
+      /MoonshotAI/Kimi-K3 is the primary LICENSE source per #43). Largest
+      catalog entry by far -- gpu_vram_gb figures assume multi-node serving,
+      not a single-node config; #40/#41 will determine what's actually
+      rentable.

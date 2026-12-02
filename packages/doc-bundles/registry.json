@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "description": "Savants Documentation Registry — pre-built doc bundles for popular frameworks and services",
+  "bundles": [
+    {
+      "name": "kubernetes",
+      "description": "Kubernetes core concepts — pods, deployments, services, volumes, networking",
+      "category": "infrastructure",
+      "sources": [
+        {"name": "k8s-pods", "url": "https://kubernetes.io/docs/concepts/workloads/pods/"},
+        {"name": "k8s-deployments", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"},
+        {"name": "k8s-services", "url": "https://kubernetes.io/docs/concepts/services-networking/service/"},
+        {"name": "k8s-volumes", "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"},
+        {"name": "k8s-configmaps", "url": "https://kubernetes.io/docs/concepts/configuration/configmap/"},
+        {"name": "k8s-secrets", "url": "https://kubernetes.io/docs/concepts/configuration/secret/"},
+        {"name": "k8s-rbac", "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"}
+      ]
+    },
+    {
+      "name": "anthropic",
+      "description": "Anthropic Claude API — messages, tool use, vision, streaming, prompt caching",
+      "category": "ai",
+      "sources": [
+        {"name": "claude-messages", "url": "https://docs.anthropic.com/en/api/messages"},
+        {"name": "claude-tool-use", "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use"},
+        {"name": "claude-vision", "url": "https://docs.anthropic.com/en/docs/build-with-claude/vision"},
+        {"name": "claude-streaming", "url": "https://docs.anthropic.com/en/api/messages-streaming"},
+        {"name": "claude-prompt-caching", "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"}
+      ]
+    },
+    {
+      "name": "openai",
+      "description": "OpenAI API — chat completions, function calling, embeddings, assistants",
+      "category": "ai",
+      "sources": [
+        {"name": "openai-chat", "url": "https://platform.openai.com/docs/guides/chat-completions"},
+        {"name": "openai-function-calling", "url": "https://platform.openai.com/docs/guides/function-calling"},
+        {"name": "openai-embeddings", "url": "https://platform.openai.com/docs/guides/embeddings"},
+        {"name": "openai-assistants", "url": "https://platform.openai.com/docs/assistants/overview"}
+      ]
+    },
+    {
+      "name": "stripe",
+      "description": "Stripe API — payments, subscriptions, webhooks, checkout",
+      "category": "payments",
+      "sources": [
+        {"name": "stripe-payments", "url": "https://docs.stripe.com/payments/accept-a-payment"},
+        {"name": "stripe-subscriptions", "url": "https://docs.stripe.com/billing/subscriptions/overview"},
+        {"name": "stripe-webhooks", "url": "https://docs.stripe.com/webhooks"},
+        {"name": "stripe-checkout", "url": "https://docs.stripe.com/payments/checkout"}
+      ]
+    },
+    {
+      "name": "cloudflare-workers",
+      "description": "Cloudflare Workers — runtime, KV, D1, R2, Durable Objects, queues",
+      "category": "infrastructure",
+      "sources": [
+        {"name": "cf-workers-intro", "url": "https://developers.cloudflare.com/workers/"},
+        {"name": "cf-kv", "url": "https://developers.cloudflare.com/kv/"},
+        {"name": "cf-d1", "url": "https://developers.cloudflare.com/d1/"},
+        {"name": "cf-r2", "url": "https://developers.cloudflare.com/r2/"},
+        {"name": "cf-durable-objects", "url": "https://developers.cloudflare.com/durable-objects/"},
+        {"name": "cf-queues", "url": "https://developers.cloudflare.com/queues/"}
+      ]
+    },
+    {
+      "name": "gcp",
+      "description": "Google Cloud Platform — Compute Engine, Cloud Run, GKE, Cloud Storage, IAM, Pub/Sub",
+      "category": "infrastructure",
+      "sources": [
+        {"name": "gcp-compute", "url": "https://cloud.google.com/compute/docs/instances"},
+        {"name": "gcp-cloud-run", "url": "https://cloud.google.com/run/docs/overview/what-is-cloud-run"},
+        {"name": "gcp-gke", "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview"},
+        {"name": "gcp-storage", "url": "https://cloud.google.com/storage/docs/introduction"},
+        {"name": "gcp-iam", "url": "https://cloud.google.com/iam/docs/overview"},
+        {"name": "gcp-pubsub", "url": "https://cloud.google.com/pubsub/docs/overview"},
+        {"name": "gcp-cloud-functions", "url": "https://cloud.google.com/functions/docs/concepts/overview"},
+        {"name": "gcp-firestore", "url": "https://cloud.google.com/firestore/docs/overview"}
+      ]
+    },
+    {
+      "name": "aws-lambda",
+      "description": "AWS Lambda — functions, layers, event sources, deployment",
+      "category": "infrastructure",
+      "sources": [
+        {"name": "lambda-intro", "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"},
+        {"name": "lambda-functions", "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions.html"},
+        {"name": "lambda-layers", "url": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"}
+      ]
+    },
+    {
+      "name": "aws",
+      "description": "AWS core services — EC2, S3, IAM, VPC, RDS, SQS, Lambda",
+      "category": "infrastructure",
+      "sources": [
+        {"name": "aws-ec2", "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"},
+        {"name": "aws-s3", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"},
+        {"name": "aws-iam", "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"},
+        {"name": "aws-vpc", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"},
+        {"name": "aws-rds", "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"},
+        {"name": "aws-sqs", "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"}
+      ]
+    },
+    {
+      "name": "terraform",
+      "description": "Terraform — configuration language, providers, state, modules",
+      "category": "infrastructure",
+      "sources": [
+        {"name": "tf-configuration", "url": "https://developer.hashicorp.com/terraform/language"},
+        {"name": "tf-state", "url": "https://developer.hashicorp.com/terraform/language/state"},
+        {"name": "tf-modules", "url": "https://developer.hashicorp.com/terraform/language/modules"}
+      ]
+    },
+    {
+      "name": "docker",
+      "description": "Docker — Dockerfile reference, compose, networking, volumes",
+      "category": "infrastructure",
+      "sources": [
+        {"name": "dockerfile-ref", "url": "https://docs.docker.com/reference/dockerfile/"},
+        {"name": "docker-compose", "url": "https://docs.docker.com/compose/"},
+        {"name": "docker-networking", "url": "https://docs.docker.com/engine/network/"}
+      ]
+    },
+    {
+      "name": "react",
+      "description": "React — hooks, components, state management, server components",
+      "category": "frontend",
+      "sources": [
+        {"name": "react-hooks", "url": "https://react.dev/reference/react/hooks"},
+        {"name": "react-components", "url": "https://react.dev/learn/your-first-component"},
+        {"name": "react-state", "url": "https://react.dev/learn/managing-state"}
+      ]
+    },
+    {
+      "name": "nextjs",
+      "description": "Next.js — app router, server components, data fetching, middleware",
+      "category": "frontend",
+      "sources": [
+        {"name": "nextjs-routing", "url": "https://nextjs.org/docs/app/building-your-application/routing"},
+        {"name": "nextjs-data-fetching", "url": "https://nextjs.org/docs/app/building-your-application/data-fetching"},
+        {"name": "nextjs-server-components", "url": "https://nextjs.org/docs/app/building-your-application/rendering/server-components"}
+      ]
+    },
+    {
+      "name": "fastapi",
+      "description": "FastAPI — path operations, dependencies, security, background tasks",
+      "category": "backend",
+      "sources": [
+        {"name": "fastapi-first-steps", "url": "https://fastapi.tiangolo.com/tutorial/first-steps/"},
+        {"name": "fastapi-dependencies", "url": "https://fastapi.tiangolo.com/tutorial/dependencies/"},
+        {"name": "fastapi-security", "url": "https://fastapi.tiangolo.com/tutorial/security/"}
+      ]
+    },
+    {
+      "name": "langchain",
+      "description": "LangChain — chains, agents, tools, memory, retrieval",
+      "category": "ai",
+      "sources": [
+        {"name": "langchain-intro", "url": "https://python.langchain.com/docs/get_started/introduction"},
+        {"name": "langchain-agents", "url": "https://python.langchain.com/docs/modules/agents/"},
+        {"name": "langchain-tools", "url": "https://python.langchain.com/docs/modules/tools/"}
+      ]
+    },
+    {
+      "name": "postgres",
+      "description": "PostgreSQL — SQL reference, indexing, performance, replication",
+      "category": "database",
+      "sources": [
+        {"name": "pg-sql", "url": "https://www.postgresql.org/docs/current/sql.html"},
+        {"name": "pg-indexes", "url": "https://www.postgresql.org/docs/current/indexes.html"},
+        {"name": "pg-performance", "url": "https://www.postgresql.org/docs/current/performance-tips.html"}
+      ]
+    },
+    {
+      "name": "redis",
+      "description": "Redis — commands, data types, pub/sub, streams, clustering",
+      "category": "database",
+      "sources": [
+        {"name": "redis-data-types", "url": "https://redis.io/docs/latest/develop/data-types/"},
+        {"name": "redis-streams", "url": "https://redis.io/docs/latest/develop/data-types/streams/"},
+        {"name": "redis-pubsub", "url": "https://redis.io/docs/latest/develop/interact/pubsub/"}
+      ]
+    },
+    {
+      "name": "github-actions",
+      "description": "GitHub Actions — workflows, jobs, actions, secrets, matrix builds",
+      "category": "cicd",
+      "sources": [
+        {"name": "gha-workflow-syntax", "url": "https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions"},
+        {"name": "gha-events", "url": "https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows"}
+      ]
+    },
+    {
+      "name": "nixos",
+      "description": "NixOS — configuration, packages, flakes, home-manager",
+      "category": "infrastructure",
+      "sources": [
+        {"name": "nix-manual", "url": "https://nixos.org/manual/nix/stable/"},
+        {"name": "nixos-options", "url": "https://search.nixos.org/options"}
+      ]
+    },
+    {
+      "name": "kenya-data-protection",
+      "description": "Kenya Data Protection Act 2019 — data sovereignty, consent, cross-border transfer, DPA registration, breach notification, ODPC compliance",
+      "category": "legal",
+      "sources": [
+        {"name": "ke-dpa-act", "url": "https://new.kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31"},
+        {"name": "ke-dpa-regulations", "url": "https://new.kenyalaw.org/akn/ke/act/ln/2021/263/eng@2022-01-14"},
+        {"name": "ke-dpa-handbook", "url": "https://www.odpc.go.ke/wp-content/uploads/2024/02/PERSONAL-DATA-PROTECTION-HANDBOOK.pdf"},
+        {"name": "ke-dpa-general-regs", "url": "https://www.odpc.go.ke/wp-content/uploads/2024/03/THE-DATA-PROTECTION-GENERAL-REGULATIONS-2021-1.pdf"},
+        {"name": "ke-odpc-laws", "url": "https://www.odpc.go.ke/data-protection-laws-kenya/"},
+        {"name": "ke-dpa-statement", "url": "https://www.odpc.go.ke/data-protection-statement/"}
+      ]
+    },
+    {
+      "name": "gdpr",
+      "description": "EU GDPR — data protection principles, lawful basis, data subject rights, cross-border transfers, DPO requirements",
+      "category": "legal",
+      "sources": [
+        {"name": "gdpr-principles", "url": "https://gdpr-info.eu/chapter-2/"},
+        {"name": "gdpr-rights", "url": "https://gdpr-info.eu/chapter-3/"},
+        {"name": "gdpr-controller", "url": "https://gdpr-info.eu/chapter-4/"},
+        {"name": "gdpr-transfers", "url": "https://gdpr-info.eu/chapter-5/"}
+      ]
+    },
+    {
+      "name": "data-sovereignty",
+      "description": "Data sovereignty patterns — residency requirements, cross-border rules, encryption at rest, compliance frameworks (SOC2, ISO27001, GDPR, Kenya DPA)",
+      "category": "legal",
+      "sources": [
+        {"name": "aws-data-residency", "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-and-compliance.html"},
+        {"name": "gcp-data-residency", "url": "https://cloud.google.com/architecture/framework/security/data-residency-sovereignty"},
+        {"name": "cf-data-localization", "url": "https://developers.cloudflare.com/data-localization/"}
+      ]
+    },
+    {
+      "name": "rust",
+      "description": "Rust — ownership, traits, async, error handling, macros",
+      "category": "language",
+      "sources": [
+        {"name": "rust-ownership", "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"},
+        {"name": "rust-traits", "url": "https://doc.rust-lang.org/book/ch10-02-traits.html"},
+        {"name": "rust-async", "url": "https://rust-lang.github.io/async-book/01_getting_started/01_chapter.html"},
+        {"name": "rust-error-handling", "url": "https://doc.rust-lang.org/book/ch09-00-error-handling.html"}
+      ]
+    },
+    {
+      "name": "tailwind",
+      "description": "Tailwind CSS — utility classes, responsive design, customization",
+      "category": "frontend",
+      "sources": [
+        {"name": "tailwind-core", "url": "https://tailwindcss.com/docs/utility-first"},
+        {"name": "tailwind-responsive", "url": "https://tailwindcss.com/docs/responsive-design"},
+        {"name": "tailwind-customization", "url": "https://tailwindcss.com/docs/configuration"}
+      ]
+    }
+  ]
+}

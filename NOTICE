@@ -1,0 +1,21 @@
+Savants
+
+Copyright 2026 Engineer Ventures LLC
+95 Third Street, 2nd Floor, San Francisco, CA 94103
+
+This repository contains separately licensed components:
+
+- Savants CLI: Functional Source License 1.1, Apache 2.0 Future License
+  (FSL-1.1-ALv2). See LICENSE. Each release converts to Apache 2.0 two years
+  after that release is made available.
+
+- Guard SDK (TypeScript and Python): MIT License. See
+  packages/guard/LICENSE and packages/guard-python/LICENSE.
+
+- Savants Cloud, the hosted routing engine, billing, model mapping, and
+  control-plane services: proprietary and not licensed for redistribution or competing use.
+  Source access for enterprise audits is available only under a separate
+  written agreement.
+
+Third-party components retain their own licenses. See THIRD_PARTY_NOTICES.md
+and the lockfiles for the complete dependency set.

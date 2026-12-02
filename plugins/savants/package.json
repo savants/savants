@@ -1,0 +1,9 @@
+{
+  "name": "savants-plugin-deps",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dependency manifest so Claude Code installs the savants CLI when it caches this plugin.",
+  "dependencies": {
+    "@savants.dev/cli": "2.23.20"
+  }
+}

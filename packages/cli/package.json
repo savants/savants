@@ -1,0 +1,39 @@
+{
+  "name": "@savants.dev/cli",
+  "version": "2.23.20",
+  "description": "Savants CLI \u2014 graph-first code intelligence. Installs the prebuilt binary for your platform.",
+  "license": "FSL-1.1-ALv2",
+  "homepage": "https://savants.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/savants/savants.git"
+  },
+  "keywords": [
+    "code-graph",
+    "static-analysis",
+    "callers",
+    "dead-code",
+    "mcp"
+  ],
+  "bin": {
+    "savants": "bin/savants"
+  },
+  "files": [
+    "LICENSE",
+    "bin/savants",
+    "README.md",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "@savants.dev/cli-linux-x64-gnu": "2.23.20",
+    "@savants.dev/cli-linux-x64-musl": "2.23.20",
+    "@savants.dev/cli-linux-arm64-gnu": "2.23.20",
+    "@savants.dev/cli-darwin-x64": "2.23.20",
+    "@savants.dev/cli-darwin-arm64": "2.23.20",
+    "@savants.dev/cli-win32-x64": "2.23.20"
+  }
+}

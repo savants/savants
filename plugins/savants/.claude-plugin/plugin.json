@@ -1,0 +1,40 @@
+{
+  "name": "savants",
+  "displayName": "Savants Code Graph",
+  "version": "0.1.0",
+  "description": "Answers structural questions about a codebase from a code graph instead of grep: production-vs-test callers, blast radius, dead code, and impact reporting after every edit.",
+  "author": {
+    "name": "Savants",
+    "url": "https://savants.dev"
+  },
+  "homepage": "https://savants.dev",
+  "repository": "https://github.com/savants/savants",
+  "license": "FSL-1.1-ALv2",
+  "keywords": [
+    "code-graph",
+    "static-analysis",
+    "dead-code",
+    "impact-analysis",
+    "callers"
+  ],
+  "experimental": {
+    "monitors": "./monitors/monitors.json"
+  },
+  "userConfig": {
+    "savants_binary": {
+      "type": "string",
+      "title": "savants binary",
+      "description": "Optional. Path to a local savants build. Leave empty to use the npm package or a system install.",
+      "default": ""
+    },
+    "impact_on_edit": {
+      "type": "boolean",
+      "title": "Report impact after each edit",
+      "description": "After Claude edits a file, report the production callers and blast radius of the functions it touched.",
+      "default": true
+    }
+  },
+  "metadata": {
+    "mcpServerOmitted": "`savants serve` defaults to cloud mode and exits 1 without an API key (main.rs:627); local mode needs SAVANTS_LOCAL=1 plus a running FalkorDB. The CLI query path reads the local JSON index and needs neither, so this plugin drives the CLI through Bash. Declare an MCP server here once `serve` can answer from the local index."
+  }
+}

@@ -1,0 +1,3 @@
+# Populated by scripts/build-npm-packages.sh from a release artifact.
+# Never commit the binary.
+bin/
